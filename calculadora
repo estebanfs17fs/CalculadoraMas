@@ -1,0 +1,49 @@
+#!/bin/bash
+
+# --- Función Principal del Script ---
+
+mostrar_menu() {
+    clear
+    echo "========================================="
+    echo "  MENÚ DE EJEMPLO (BACHILLERATO UTU)"
+    echo "========================================="
+    echo "1) Opción: Hola Mundo"
+    echo "2) Salir del script"
+    echo "========================================="
+    echo -n "Seleccione una opción [1-2]: "
+}
+
+opcion_invalida() {
+    echo ""
+    echo "❌ Opción inválida. Presione ENTER para continuar..."
+    read
+}
+
+procesar_opcion() {
+    case $1 in
+        1)
+            echo ""
+            echo "👋 ¡Hola Mundo! Ejecutando el primer script en SO."
+            echo ""
+            echo "Presione ENTER para volver al menú..."
+            read
+            ;;
+        2)
+            echo ""
+            echo "👋 ¡Hasta pronto! Saliendo del script."
+            exit 0 # Código de salida exitoso
+            ;;
+        *)
+            opcion_invalida
+            ;;
+    esac
+}
+
+# --- Bucle principal para mantener el menú activo ---
+
+while true
+do
+    mostrar_menu
+    read opcion
+    procesar_opcion $opcion
+done
