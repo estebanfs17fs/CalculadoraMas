@@ -1,0 +1,5 @@
+#En caso de que el que haga el menu de opciones no incluya simbolos, hagalo y deje el simbolo "-"
+#cuando hagan la opcion en el case, poner esto dentro de las opciones de el case:
+#-) res=$(echo "scale=2; $num1 - $num2" | bc) ;;
+#cuando agreguen al case eso, (no se olviden de poner las variables "num1" y "num2")
+
