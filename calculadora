@@ -1,49 +1,15 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# suma.sh
+# PIDE DOS NUMEROS AL USUARIO Y HAZ LA SUMA DE ESTOS MISMOS.
 
-# --- Función Principal del Script ---
-# Soy sabrina, estoy en el codigo
-mostrar_menu() {
-    clear
-    echo "========================================="
-    echo "  MENÚ DE EJEMPLO (BACHILLERATO UTU)"
-    echo "========================================="
-    echo "1) Opción: Hola Mundo"
-    echo "2) Salir del script"
-    echo "========================================="
-    echo -n "Seleccione una opción [1-2]: "
-}
+echo "Ingrese el primer número:"
+read num1
 
-opcion_invalida() {
-    echo ""
-    echo "❌ Opción inválida. Presione ENTER para continuar..."
-    read
-}
+echo "Ingrese el segundo número:"
+read num2
 
-procesar_opcion() {
-    case $1 in
-        1)
-            echo ""
-            echo "👋 ¡Hola Mundo! Ejecutando el primer script en SO."
-            echo ""
-            echo "Presione ENTER para volver al menú..."
-            read
-            ;;
-        2)
-            echo ""
-            echo "👋 ¡Hasta pronto! Saliendo del script."
-            exit 0 # Código de salida exitoso
-            ;;
-        *)
-            opcion_invalida
-            ;;
-    esac
-}
+# Calcula la suma
+suma=$((num1 + num2))
 
-# --- Bucle principal para mantener el menú activo ---
-
-while true
-do
-    mostrar_menu
-    read opcion
-    procesar_opcion $opcion
-done
+# Muestra el resultado
+echo "La suma de $num1 y $num2 es: $suma"
